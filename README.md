@@ -8,6 +8,7 @@ Lightweight Python CLI for collecting alloy and materials-science papers from mu
 - Saves PDFs by source and keeps a `download_log.json` for incremental runs
 - Supports year filtering, max-result limits, retrying failed items, and basic deduplication
 - Can also fetch Elsevier full-text XML through a separate command
+- Supports DOI-driven download for Elsevier, Springer, and Wiley
 - Uses direct API and publisher-page fallbacks where possible
 
 ## Project Layout
@@ -59,6 +60,7 @@ Copy-Item .env.example .env
 SPRINGER_META_API_KEY=replace_with_springer_meta_v2_key
 SPRINGER_OA_API_KEY=replace_with_springer_open_access_key
 ELSEVIER_API_KEY=replace_with_elsevier_key
+WILEY_TDM_CLIENT_TOKEN=replace_with_wiley_tdm_token
 ```
 
 Notes:
@@ -66,6 +68,7 @@ Notes:
 - `SPRINGER_META_API_KEY` is used by `src.download_springer_meta`
 - `SPRINGER_OA_API_KEY` is used by `src.download_springer_oa`
 - `ELSEVIER_API_KEY` is required for `src.download_elsevier` and `src.download_elsevier_xml`
+- `WILEY_TDM_CLIENT_TOKEN` is only needed for Wiley DOI PDF download
 
 ## Usage
 
@@ -96,6 +99,14 @@ Download Elsevier full-text XML:
 python -m src.download_elsevier_xml "high entropy alloy" --max-results 50 --year-from 2020 --year-to 2025
 ```
 
+Download by DOI:
+
+```powershell
+python -m src.download_by_doi --doi 10.1016/j.matlet.2021.130871
+python -m src.download_by_doi --file .\dois.txt --fallback-meta
+python -m src.download_by_doi --query "high entropy alloy" --year 2024 --max-results 20
+```
+
 Retry all records even if they already appear in the logs:
 
 ```powershell
@@ -106,6 +117,8 @@ python -m src.download_elsevier_xml "high entropy alloy" --retry-all
 ## Output
 
 Each downloader writes files under `papers/<source>/` and maintains a `download_log.json` alongside them.
+
+DOI downloads are written under `papers/by_doi/<provider>/<download_type>/`.
 
 Typical statuses in the logs:
 
