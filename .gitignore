@@ -1,0 +1,42 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Tooling / editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+
+# Test & coverage
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Downloaded papers (large binaries)
+papers/**/*.pdf
+papers/**/*.zip
+tmp_*.html
+papers/
+# OS artifacts
+.DS_Store
+Thumbs.db
